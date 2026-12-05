@@ -1,0 +1,117 @@
+
+---
+title: "REPORTE DE ANÁLISIS ESTADÍSTICO EN UN REPOSITORIO DE GITHUB"
+author: "Estudiante"
+date: "2026-12-05"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+# 1. INTRODUCCIÓN
+
+GitHub es una plataforma que permite almacenar, organizar y compartir proyectos de programación y análisis estadístico. En la presente práctica se desarrolló un repositorio para almacenar los archivos correspondientes al proyecto estadístico realizado en RStudio.
+
+# 2. MARCO TEÓRICO
+
+GitHub es una plataforma ampliamente utilizada para crear repositorios y gestionar proyectos de R y otros lenguajes de programación. GitHub facilita el almacenamiento, control de versiones y colaboración en el desarrollo de código.
+
+Además, permite organizar scripts, archivos de datos y resultados en un entorno estructurado, asegurando la trazabilidad de cambios y la recuperación de versiones anteriores.
+
+Para proyectos en R, GitHub se complementa con RStudio, permitiendo vincular directamente el código con el control de versiones.
+
+# 3. OBJETIVOS
+
+## 3.1. Objetivo general
+
+Crear y organizar un repositorio en GitHub para almacenar los archivos del proyecto de análisis estadístico desarrollado en RStudio.
+
+## 3.2. Objetivos específicos
+
+- Crear y configurar un repositorio en GitHub.
+- Organizar los archivos en carpetas.
+- Almacenar las bases de datos utilizadas en el proyecto.
+- Guardar los scripts estadísticos desarrollados en RStudio.
+- Documentar los resultados y avances del proyecto.
+
+# 4. DESARROLLO DE LAS ACTIVIDADES
+
+## 4.1. Creación del repositorio
+
+Se creó un repositorio público en GitHub denominado:
+
+**Mi-Proyecto--Estadistico**
+
+Este repositorio permite almacenar y administrar los archivos del proyecto académico de análisis estadístico.
+
+Enlace del repositorio:
+
+https://github.com/hellenraffovalerio-svg/Mi-Proyecto--Estadistico
+
+## 4.2. Organización de las carpetas
+
+Se organizaron los archivos del proyecto en las siguientes carpetas:
+
+- **data:** destinada al almacenamiento de las bases de datos.
+- **scripts:** destinada a guardar los códigos estadísticos desarrollados en RStudio.
+- **resultados:** destinada a almacenar los resultados obtenidos de los análisis.
+- **redaccion:** destinada a guardar los informes y documentos académicos.
+
+## 4.3. Almacenamiento de la base de datos
+
+Se incorporó el archivo:
+
+`s14_glucosa_circun (2).csv`
+
+Este archivo se encuentra almacenado en la carpeta data del repositorio y contiene los datos utilizados para el desarrollo del proyecto estadístico.
+
+## 4.4. Almacenamiento de scripts
+
+Se creó la carpeta scripts para organizar los códigos desarrollados en RStudio, permitiendo mantener un registro ordenado de los procedimientos estadísticos.
+
+## 4.5. Almacenamiento de resultados
+
+Se creó la carpeta resultados para conservar los productos obtenidos durante el procesamiento y análisis de los datos.
+
+# 5. ESTRUCTURA DEL REPOSITORIO
+
+La estructura del proyecto quedó organizada de la siguiente manera:
+
+```text
+Mi-Proyecto--Estadistico/
+│
+├── data/
+│   ├── README.md
+│   └── s14_glucosa_circun (2).csv
+│
+├── scripts/
+│   ├── README.md
+│   └── scripts/
+│
+├── resultados/
+│   └── README.md
+│
+├── redaccion/
+│
+└── README.md
+```
+
+# 6. IMPORTANCIA DE GITHUB EN EL ANÁLISIS ESTADÍSTICO
+
+El uso de GitHub permite mantener organizados los archivos del proyecto, facilitar el acceso a la información y conservar un historial de modificaciones.
+
+Asimismo, permite compartir los avances académicos y trabajar de manera ordenada con los archivos generados en RStudio.
+
+# 7. CONCLUSIONES
+
+- Se logró crear un repositorio en GitHub para el proyecto de análisis estadístico.
+- Se organizaron las carpetas principales para almacenar datos, scripts, resultados y documentos.
+- Se incorporó la base de datos correspondiente al proyecto.
+- Se reconoció la importancia de GitHub como herramienta para almacenar, organizar y compartir proyectos estadísticos.
+
+# 8. REFERENCIAS BIBLIOGRÁFICAS
+
+GitHub. (2026). *Documentación de GitHub*. https://docs.github.com/es
+
+Posit. (2026). *RStudio IDE*. https://posit.co/products/open-source/rstudio/
