@@ -1,0 +1,103 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe estadístico - Actividad física y salud</title>
+<style>body{font-family:Arial,sans-serif;max-width:1050px;margin:35px auto;padding:0 22px;line-height:1.55;color:#243044}h1,h2{color:#17365d}h1{font-size:30px}.kpi{display:inline-block;background:#f1f5f9;padding:14px 20px;margin:5px;border-radius:8px}table{border-collapse:collapse;margin:12px 0;width:100%}th,td{border:1px solid #ccd5df;padding:8px;text-align:center}th{background:#eaf0f6}img{max-width:100%;height:auto}.note{background:#fff8e6;padding:12px;border-left:4px solid #d9a441}</style></head><body>
+<h1>Informe académico: análisis de actividad física y variables de salud</h1>
+<p><b>Curso:</b> Sistematización y Métodos Estadísticos<br><b>Base analizada:</b> 90 participantes, 7 variables</p>
+<div class="kpi"><b>90</b><br>Participantes</div><div class="kpi"><b>0</b><br>Datos faltantes</div><div class="kpi"><b>36.98 años</b><br>Edad media</div>
+<h2>1. Descripción de los datos</h2>
+<p>La base contiene identificador, edad, sexo, nivel de actividad física, calidad del sueño, circunferencia abdominal y glucosa en ayunas. Sexo y las categorías de actividad física y sueño son variables cualitativas; edad es cuantitativa discreta; circunferencia abdominal y glucosa son cuantitativas continuas.</p>
+<p>La muestra incluye 46 participantes masculinos y 44 femeninos. Hay 30 personas en cada categoría de actividad física: baja, moderada y alta. La calidad del sueño se clasifica como buena en 56 casos y regular en 34.</p>
+<h2>2-3. Preguntas e hipótesis</h2>
+<ol><li><b>Asociación actividad física-sueño.</b> H0: son independientes. H1: existe asociación.</li>
+<li><b>Diferencias de glucosa por actividad.</b> H0: las tres medias son iguales. H1: al menos una media difiere.</li>
+<li><b>Predicción por circunferencia abdominal.</b> H0: la pendiente de regresión es cero. H1: la pendiente es distinta de cero.</li></ol>
+<p>Se empleó α = 0.05.</p>
+<h2>4. Análisis descriptivo</h2>
+<p>Edad media: 36.98 años (DE 10.06); circunferencia abdominal media: 88.21 cm (DE 8.45); glucosa media: 94.85 mg/dL (DE 9.31).</p>
+<h2>5. Métodos y justificación</h2><p>Se seleccionó chi-cuadrado para dos variables categóricas; ANOVA de un factor para comparar una variable continua entre tres grupos independientes; y regresión lineal simple para evaluar la relación predictiva entre dos variables cuantitativas.</p>
+<h2>6. Aplicación de pruebas y resultados</h2>
+<h3>6.1 Chi-cuadrado: actividad física y sueño</h3><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>calidad_sueno</th>
+      <th>Buena</th>
+      <th>Regular</th>
+    </tr>
+    <tr>
+      <th>actividad_fisica</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Baja</th>
+      <td>14</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <th>Moderada</th>
+      <td>18</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>Alta</th>
+      <td>24</td>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table>
+<p>χ²(2) = 7.185; p = 0.0275. Como p &lt; 0.05, se rechaza H0. Existe evidencia de asociación entre el nivel de actividad física y la calidad del sueño en esta muestra. Las frecuencias esperadas son superiores a 5.</p>
+<h3>6.2 ANOVA: glucosa según actividad física</h3><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>median</th>
+    </tr>
+    <tr>
+      <th>actividad_fisica</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Baja</th>
+      <td>30</td>
+      <td>97.58</td>
+      <td>10.13</td>
+      <td>99.90</td>
+    </tr>
+    <tr>
+      <th>Moderada</th>
+      <td>30</td>
+      <td>94.85</td>
+      <td>8.97</td>
+      <td>92.95</td>
+    </tr>
+    <tr>
+      <th>Alta</th>
+      <td>30</td>
+      <td>92.12</td>
+      <td>8.23</td>
+      <td>91.50</td>
+    </tr>
+  </tbody>
+</table>
+<p>ANOVA: F(2,87) = 2.674; p = 0.0746. Levene p = 0.4150. Shapiro-Wilk por grupo: baja p=0.491, moderada p=0.861, alta p=0.300. No se detectan desviaciones significativas de normalidad por grupo ni de homogeneidad de varianzas. Como p &gt; 0.05, no se rechaza H0: no se encontraron diferencias estadísticamente significativas entre las medias de glucosa.</p>
+<h3>6.3 Regresión lineal</h3>
+<p>Modelo: glucosa = 52.874 + 0.476 × circunferencia abdominal. Pendiente = 0.476 mg/dL por cm; IC95% [0.265, 0.686]; p = 0.000021. R² = 0.186 y R² ajustado = 0.177. La asociación lineal es positiva y estadísticamente significativa. El modelo explica 18.6% de la variabilidad observada de glucosa.</p>
+<h2>7. Gráficos</h2><h3>Actividad física y calidad del sueño</h3><img src="grafico_1_sueno_actividad.png"><h3>Glucosa según actividad física</h3><img src="grafico_2_glucosa_actividad.png"><h3>Regresión lineal</h3><img src="grafico_3_regresion.png">
+<h2>8. Interpretación estadística y biológica</h2>
+<p>La asociación entre actividad física y sueño sugiere que las categorías de calidad del sueño no se distribuyen igual en los niveles de actividad. En términos biológicos, podría relacionarse con hábitos y bienestar, aunque este diseño no permite afirmar que la actividad física cause cambios en el sueño.</p>
+<p>Las medias de glucosa fueron 97.58 mg/dL (baja), 94.85 mg/dL (moderada) y 92.12 mg/dL (alta). La diferencia observada no alcanzó significancia estadística. Esto no prueba que los grupos sean idénticos.</p>
+<p>La pendiente positiva de la regresión indica que, en promedio, cada centímetro adicional de circunferencia abdominal se asocia con 0.48 mg/dL más de glucosa estimada. Sin embargo, R² muestra que gran parte de la variación depende de otros factores no incluidos.</p>
+<h2>9. Conclusiones</h2><ol><li>Se encontró asociación estadísticamente significativa entre actividad física y calidad del sueño (p=0.0275).</li><li>No se encontraron diferencias estadísticamente significativas en glucosa entre los tres niveles de actividad física (p=0.0746).</li><li>La circunferencia abdominal presentó una relación lineal positiva y significativa con la glucosa en ayunas (p=0.000021), aunque su capacidad explicativa fue moderada-baja (R²=0.186).</li><li>Los resultados corresponden a esta muestra observacional y no permiten establecer causalidad ni realizar diagnósticos individuales.</li></ol>
+<div class="note"><b>Nota metodológica:</b> este informe presenta resultados calculados a partir de la base entregada. El archivo Quarto adjunto permite reproducir el análisis en RStudio. No se debe interpretar una asociación estadística como causalidad.</div>
+<h2>Reproducibilidad</h2><p>Conservar el CSV junto al archivo informe_analisis.qmd, abrir el QMD en RStudio e instalar readr, dplyr, ggplot2 y knitr. Renderizar con Quarto para generar el HTML reproducible.</p>
+</body></html>

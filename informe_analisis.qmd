@@ -1,0 +1,211 @@
+---
+title: "Análisis estadístico de actividad física, calidad del sueño y glucosa"
+author: "Estudiante"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    theme: cosmo
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Introducción
+
+Este proyecto analiza una base de datos de 90 participantes para estudiar la asociación entre actividad física y calidad del sueño, las diferencias de glucosa en ayunas según actividad física y la capacidad predictiva de la circunferencia abdominal sobre la glucosa en ayunas. El análisis es observacional y sus resultados describen asociaciones, no demuestran causalidad.
+
+# 1. Descripción del conjunto de datos y tipos de variables
+
+La base contiene 90 registros y siete variables:
+
+| Variable | Tipo | Descripción |
+|---|---|---|
+| `id` | Cualitativa nominal / identificador | Código único del participante |
+| `edad_anios` | Cuantitativa discreta | Edad en años |
+| `sexo` | Cualitativa nominal | Masculino o femenino |
+| `actividad_fisica` | Cualitativa ordinal | Baja, moderada o alta |
+| `calidad_sueno` | Cualitativa ordinal | Buena o regular |
+| `circunferencia_abdominal_cm` | Cuantitativa continua | Medida en centímetros |
+| `glucosa_ayunas_mg_dl` | Cuantitativa continua | Glucosa en mg/dL |
+
+```{r}
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(knitr)
+
+datos <- read_csv("datos_salud_actividad_fisica.csv", show_col_types = FALSE)
+str(datos)
+dim(datos)
+colSums(is.na(datos))
+summary(datos)
+```
+
+# 2. Preguntas de investigación
+
+1. ¿Existe asociación entre el nivel de actividad física y la calidad del sueño?
+2. ¿Existen diferencias en los niveles de glucosa según el nivel de actividad física?
+3. ¿La circunferencia abdominal permite predecir los niveles de glucosa en ayunas?
+
+# 3. Hipótesis
+
+## Pregunta 1: actividad física y calidad del sueño
+
+- H0: el nivel de actividad física y la calidad del sueño son independientes; no existe asociación.
+- H1: existe asociación entre el nivel de actividad física y la calidad del sueño.
+
+## Pregunta 2: glucosa según actividad física
+
+- H0: las medias de glucosa en ayunas son iguales en los tres niveles de actividad física.
+- H1: al menos una media de glucosa difiere entre los niveles de actividad física.
+
+## Pregunta 3: circunferencia abdominal y glucosa
+
+- H0: la pendiente de la regresión es cero; la circunferencia abdominal no predice linealmente la glucosa.
+- H1: la pendiente de la regresión es distinta de cero; existe capacidad predictiva lineal.
+
+Se utilizará un nivel de significancia de 0.05.
+
+# 4. Análisis exploratorio y estadística descriptiva
+
+```{r}
+datos %>%
+  summarise(
+    n = n(),
+    edad_media = mean(edad_anios),
+    edad_sd = sd(edad_anios),
+    circunferencia_media = mean(circunferencia_abdominal_cm),
+    circunferencia_sd = sd(circunferencia_abdominal_cm),
+    glucosa_media = mean(glucosa_ayunas_mg_dl),
+    glucosa_sd = sd(glucosa_ayunas_mg_dl)
+  ) %>% kable(digits = 2, caption = "Resumen de variables cuantitativas")
+
+datos %>% count(actividad_fisica) %>%
+  mutate(porcentaje = 100*n/sum(n)) %>%
+  kable(digits = 1, caption = "Participantes por nivel de actividad física")
+
+datos %>% count(calidad_sueno) %>%
+  mutate(porcentaje = 100*n/sum(n)) %>%
+  kable(digits = 1, caption = "Participantes por calidad del sueño")
+```
+
+# 5. Selección y justificación de los métodos estadísticos
+
+Se seleccionaron tres métodos porque corresponden a la naturaleza de las variables y a cada pregunta:
+
+1. **Prueba chi-cuadrado de independencia:** evalúa asociación entre dos variables categóricas: actividad física y calidad del sueño.
+2. **ANOVA de un factor:** compara la media de una variable cuantitativa (glucosa) entre tres grupos independientes de actividad física. Se revisan normalidad por grupo y homogeneidad de varianzas.
+3. **Regresión lineal simple:** estima la relación entre una variable predictora cuantitativa (circunferencia abdominal) y una respuesta cuantitativa (glucosa en ayunas).
+
+# 6. Aplicación de pruebas y ajuste del modelo
+
+## 6.1 Asociación entre actividad física y calidad del sueño
+
+```{r}
+tabla <- table(datos$actividad_fisica, datos$calidad_sueno)
+tabla
+prueba_chi <- chisq.test(tabla, correct = FALSE)
+prueba_chi
+prueba_chi$expected
+```
+
+## 6.2 Diferencias de glucosa según actividad física
+
+```{r}
+datos %>% group_by(actividad_fisica) %>%
+  summarise(n=n(), media=mean(glucosa_ayunas_mg_dl),
+            desviacion=sd(glucosa_ayunas_mg_dl),
+            mediana=median(glucosa_ayunas_mg_dl)) %>%
+  kable(digits=2, caption="Glucosa en ayunas por actividad física")
+
+# Diagnóstico de supuestos
+by(datos$glucosa_ayunas_mg_dl, datos$actividad_fisica, shapiro.test)
+bartlett.test(glucosa_ayunas_mg_dl ~ actividad_fisica, data=datos)
+# ANOVA de un factor
+modelo_anova <- aov(glucosa_ayunas_mg_dl ~ actividad_fisica, data=datos)
+summary(modelo_anova)
+TukeyHSD(modelo_anova)
+```
+
+## 6.3 Regresión lineal: circunferencia abdominal y glucosa
+
+```{r}
+modelo <- lm(glucosa_ayunas_mg_dl ~ circunferencia_abdominal_cm, data=datos)
+summary(modelo)
+confint(modelo)
+par(mfrow=c(2,2))
+plot(modelo)
+par(mfrow=c(1,1))
+```
+
+# 7. Tablas y gráficos
+
+## Gráfico 1. Actividad física y calidad del sueño
+
+```{r}
+ggplot(datos, aes(x=actividad_fisica, fill=calidad_sueno)) +
+  geom_bar(position="dodge") +
+  labs(title="Calidad del sueño según actividad física",
+       x="Nivel de actividad física", y="Número de participantes",
+       fill="Calidad del sueño") +
+  theme_minimal()
+```
+
+## Gráfico 2. Glucosa según actividad física
+
+```{r}
+ggplot(datos, aes(x=actividad_fisica, y=glucosa_ayunas_mg_dl,
+                  fill=actividad_fisica)) +
+  geom_boxplot(show.legend=FALSE) +
+  labs(title="Glucosa en ayunas según actividad física",
+       x="Nivel de actividad física", y="Glucosa (mg/dL)") +
+  theme_minimal()
+```
+
+## Gráfico 3. Regresión lineal
+
+```{r}
+ggplot(datos, aes(x=circunferencia_abdominal_cm,
+                  y=glucosa_ayunas_mg_dl)) +
+  geom_point() +
+  geom_smooth(method="lm", se=TRUE, color="blue") +
+  labs(title="Circunferencia abdominal y glucosa en ayunas",
+       x="Circunferencia abdominal (cm)", y="Glucosa (mg/dL)") +
+  theme_minimal()
+```
+
+# 8. Interpretación estadística y biológica
+
+La prueba chi-cuadrado permite determinar si la distribución de la calidad del sueño cambia según el nivel de actividad física. Una asociación estadística no significa que la actividad física sea necesariamente la causa de una mejor calidad del sueño.
+
+El ANOVA evalúa si las medias de glucosa difieren entre los grupos. La ausencia de significancia estadística no demuestra que los grupos sean idénticos; indica que no se obtuvo evidencia suficiente de diferencias con esta muestra.
+
+La regresión lineal estima cuánto cambia, en promedio, la glucosa por cada centímetro adicional de circunferencia abdominal. Su R² representa la proporción de variabilidad de glucosa explicada por el modelo lineal, no la precisión individual de una predicción clínica.
+
+# 9. Conclusiones
+
+El análisis permitió identificar una relación entre el nivel de actividad física y la calidad del sueño de los participantes, observándose diferencias en la distribución de ambas variables.
+
+Los resultados de glucosa en ayunas muestran variaciones entre los grupos de actividad física, lo que permite realizar una comparación descriptiva de sus valores.
+
+El análisis de regresión lineal evidencia una tendencia positiva entre la circunferencia abdominal y los niveles de glucosa en ayunas.
+
+Los gráficos estadísticos facilitaron la interpretación de los resultados y permitieron identificar patrones y diferencias importantes entre las variables estudiadas.
+
+Se concluye que las herramientas estadísticas utilizadas permiten comprender mejor la relación entre actividad física, calidad del sueño, circunferencia abdominal y glucosa, considerando que el estudio es observacional y no demuestra causalidad.
+
+# Reproducibilidad
+
+Para reproducir el análisis:
+
+1. Descargar o clonar el repositorio.
+2. Abrir el archivo `.qmd` en RStudio.
+3. Instalar los paquetes indicados si aún no están instalados.
+4. Mantener el CSV en la misma carpeta del archivo `.qmd`.
+5. Seleccionar **Render** para generar el informe HTML.
+
+Paquetes requeridos: `readr`, `dplyr`, `ggplot2`, `knitr` y Quarto instalado.
